@@ -610,3 +610,27 @@ release-heltec_t114:
 	cp build/Heltec_nRF52.Heltec_nRF52.HT-n5262/RNode_Firmware_CE.ino.hex build/rnode_firmware_heltec_t114.hex
 	adafruit-nrfutil dfu genpkg --dev-type 0x0052 --application build/rnode_firmware_heltec_t114.hex Release/rnode_firmware_heltec_t114.zip
 	rm -r build
+
+release-picow: firmware-picow
+	cp build/rp2040.rp2040.rpipicow/RNode_Firmware_CE.ino.uf2 build/rnode_firmware_picow.uf2
+	sha256sum build/RNode_Firmware_CE.ino.bin | cut -d ' ' -f 1 > build/rnode_firmware_picow.uf2.sha256
+	zip --junk-paths ./Release/rnode_firmware_picow.zip build/rnode_firmware_picow.uf2 build/rnode_firmware_picow.uf2.sha256
+	rm -r build
+
+release-pico2w: firmware-pico2w
+	cp build/rp2040.rp2040.rpipico2w/RNode_Firmware_CE.ino.uf2 build/rnode_firmware_pico2w.uf2
+	sha256sum build/RNode_Firmware_CE.ino.bin | cut -d ' ' -f 1 > build/rnode_firmware_pico2w.uf2.sha256
+	zip --junk-paths ./Release/rnode_firmware_pico2w.zip build/rnode_firmware_pico2w.uf2 build/rnode_firmware_pico2w.uf2.sha256
+	rm -r build
+
+release-pico2: firmware-pico2
+	cp build/rp2040.rp2040.rpipico2/RNode_Firmware_CE.ino.uf2 build/rnode_firmware_pico2.uf2
+	sha256sum build/RNode_Firmware_CE.ino.bin | cut -d ' ' -f 1 > build/rnode_firmware_pico2.uf2.sha256
+	zip --junk-paths ./Release/rnode_firmware_pico2.zip build/rnode_firmware_pico2.uf2 build/rnode_firmware_pico2.uf2.sha256
+	rm -r build
+
+release-rp2040_lora: firmware-rp2040_lora
+	cp build/rp2040.rp2040.rpipico/RNode_Firmware_CE.ino.uf2 build/rnode_firmware_rp2040_lora.uf2
+	sha256sum build/RNode_Firmware_CE.ino.bin | cut -d ' ' -f 1 > build/rnode_firmware_rp2040_lora.uf2.sha256
+	zip --junk-paths ./Release/rnode_firmware_rp2040_lora.zip build/rnode_firmware_rp2040_lora.uf2 build/rnode_firmware_rp2040_lora.uf2.sha256
+	rm -r build
