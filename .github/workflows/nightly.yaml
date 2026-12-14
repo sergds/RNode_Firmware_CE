@@ -17,26 +17,18 @@ jobs:
           run: |
               export PATH=$PATH:~/local/bin
               make prep-rp2xxx
-        - name: Make artifact dir and set revision
+        - name: make release-rp2040_lora
           run: |
-              mkdir -p artifacts
-              echo "GIT_SHORT_HASH=$(git rev-parse --short HEAD)" >> "$GITHUB_ENV"
-        - name: Build firmware-rp2040_lora
-          run: |
-              export BOARD=rp2040_lora
-              mkdir -p $BOARD
               export PATH=$PATH:~/local/bin
-              make clean firmware-$BOARD
-              cp build/RNode_Firmware_CE.ino.uf2 $BOARD/RNode_CE_$BOARD\_$GIT_SHORT_HASH\.uf2
-              sha256sum build/rp2040.rp2040.rpipico/RNode_Firmware_CE.ino.bin | cut -d ' ' -f 1 > $BOARD/RNode_CE_$BOARD\_$GIT_SHORT_HASH\.uf2.sha256
-              zip -r artifacts/RNode_CE_$BOARD\.zip $BOARD
-              rm -rf $BOARD
+              make release-rp2040_lora
         - name: Upload artifacts
           uses: actions/upload-artifact@v7
           with:
             name: nightly-uf2
-            path: ./artifacts/*
+            path: ./Release/*
         - name: Update release
           env:
             GH_TOKEN: ${{ secrets.GH_PAT }}
-          run: gh release upload nightly-cleanup artifacts/* -R ${{github.repository}} --clobber
+          run: |
+              make release-hashes
+              gh release upload nightly-cleanup Release/rnode_firmware* Release/release.json -R ${{github.repository}} --clobber
